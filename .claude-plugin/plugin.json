@@ -1,7 +1,7 @@
 {
   "name": "iwas",
   "version": "1.0.0",
-  "description": "IWAS – Intelligent WiFi Access & Presence Service. Monitor hotspot network, manage packages, audit accounting, and track revenue directly from your AI assistant.",
+  "description": "IWAS – Intelligent WiFi Access & Presence Service. Monitor Passpoint access, audit accounting, track revenue and publish content from your AI assistant.",
   "author": {
     "name": "9xlayer",
     "email": "support@getiwas.com",

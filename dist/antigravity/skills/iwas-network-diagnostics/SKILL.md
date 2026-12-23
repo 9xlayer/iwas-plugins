@@ -6,7 +6,7 @@ description: Comprehensive health and connectivity diagnostics for IWAS, FreeRAD
 # IWAS Network Diagnostics & Observability Skill
 
 Use this skill when the user asks to:
-- "Check if the hotspot network, API, or system has any issues."
+- "Check if the Passpoint network, API, or system has any issues."
 - "Inspect router online status, FreeRADIUS connectivity, or WireGuard tunnels."
 - "Investigate recent error logs, unhandled exceptions, or diagnostic audit trails."
 - "Triage open system issues or trace a specific failure by requestId / traceId."
@@ -56,7 +56,7 @@ When a `requestId` or `traceId` is identified:
    - Review the redacted context parameters for relevant tenant or payload clues.
 2. Call `get_mcp_span({ requestId })`:
    - Inspect the tool name, duration (latency), invocation parameters, and whether the tool completed or threw an error.
-3. If the failure occurred during an interactive journey (e.g., OAuth, login, token refresh, package purchase), call `list_flow_events({ flowId, limit: 10 })` to inspect stage-by-stage progression.
+3. If the failure occurred during an interactive journey (e.g., OAuth, login, token refresh, enrollment), call `list_flow_events({ flowId, limit: 10 })` to inspect stage-by-stage progression.
 
 ### Stage 5: Administrative & Security Audit Trail
 1. Call `list_audit_logs({ limit: 10 })` to inspect recent administrative actions, permission changes, or configuration updates that might have triggered the regression.
@@ -70,7 +70,7 @@ The agent communicates strictly through the IWAS MCP interface and never connect
 1. **Platform Scope Requirements for Deep Diagnostics:**
    - Deep diagnostic tools (`list_error_events`, `get_error_by_request_id`, `list_issues`, `list_flow_events`) require **Platform Scope** (`tier: 'P'`) because error events and system traces are platform-wide records.
    - If an organization-scoped token invokes these tools, the MCP server will return `403 Forbidden` (`INSUFFICIENT_PERMISSIONS`).
-   - **Agent Action on 403:** Explain clearly to the user that deep error logs and issue triage require Platform Administrator access. Inform them that Organization Admins can still monitor router telemetry, active sessions, and package performance.
+   - **Agent Action on 403:** Explain clearly to the user that deep error logs and issue triage require Platform Administrator access. Inform them that Organization Admins can still monitor router telemetry and active sessions.
 
 2. **Degraded Connectivity Fallback:**
    - If a diagnostic tool times out or returns an unexpected gateway error:

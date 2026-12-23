@@ -1,14 +1,14 @@
 ---
 name: iwas-revenue-digest
-description: Produce daily or periodic revenue digests, analyze hourly revenue trends, and identify optimal promo windows for hotspot packages.
+description: Produce daily or periodic revenue digests and analyze hourly revenue trends for IWAS SaaS, wallet and retained historical sales.
 ---
 
 # IWAS Revenue Digest Skill
 
 Use this skill when the user asks to:
 - "Summarize revenue for today or this week."
-- "Show peak sales hours and package earnings."
-- "Suggest promotional discount windows based on traffic patterns."
+- "Show peak earning hours."
+- "Compare current SaaS or wallet revenue with historical guest sales."
 
 ## Workflow Procedure
 
@@ -19,16 +19,10 @@ Use this skill when the user asks to:
      - `activeUsersCount`, `usageGb`
 
 2. **Granular Revenue Breakdown:**
-   - Call `get_revenue_breakdown` to extract:
-     - `hourlyRevenue`: Identify peak earning hours and low-traffic valleys.
-     - `byPackage`: Rank packages by total revenue generated and count.
-     - `dailyRevenue`: Track multi-day trajectory.
+   - Call `get_revenue_breakdown` to extract hourly and daily revenue.
+   - Treat any remaining package rows as historical guest sales, not a live catalog.
 
-3. **Promotional Intelligence:**
-   - Call `suggest_promo_windows` to discover optimal off-peak discount periods or revenue-boosting opportunities.
-   - Cross-reference with `summarize_package_performance` to identify which packages drive the majority of sales volume.
-
-4. **Deliver Digest Report:**
-   - Provide a clean executive summary including: Total Today, Top Selling Package, and Growth Rate.
-   - Include a concise ASCII or Markdown table showing peak sales time windows.
-   - Present 2-3 actionable revenue recommendations (e.g., flash sales during low-traffic windows).
+3. **Deliver Digest Report:**
+   - Provide a clean executive summary including today's total and growth rate.
+   - Include a concise Markdown table showing peak earning windows.
+   - Do not recommend voucher campaigns or guest package promotions. Guest WiFi sales are retired.

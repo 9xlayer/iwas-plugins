@@ -1,34 +1,29 @@
 ---
 name: iwas-package-optimizer
-description: Audit WiFi billing packages, evaluate sales conversion and duration performance, and recommend pricing adjustments.
+description: Review retired guest WiFi package history and current SaaS or visit revenue. Do not recommend new guest package pricing.
 ---
 
 # IWAS Package Optimizer Skill
 
-Use this skill when the user asks to:
-- "Review available WiFi packages and pricing."
-- "Evaluate which packages are underperforming or driving highest revenue."
-- "Optimize hotspot pricing strategy and package duration limits."
+Guest package sales are retired. Use this skill when the user asks to:
+- "Review historical WiFi packages or package revenue."
+- "Explain why package tools are unavailable."
+- "Compare current SaaS or visit revenue with archived guest sales."
 
 ## Workflow Procedure
 
-1. **Catalog Inspection:**
-   - Call `list_packages` to retrieve all currently active, public, and private packages.
-   - For each package, note the price, validity duration (minutes), upload/download rate limits, and data quota caps.
-   - If deep package details are needed, call `get_package` with the specific package ID.
+1. **State the product boundary:**
+   - IWAS no longer sells guest packages, issues vouchers or runs a captive portal.
+   - `list_packages`, `get_package`, `summarize_package_performance` and `suggest_promo_windows` are retired.
 
-2. **Performance Analytics:**
-   - Call `summarize_package_performance` to analyze:
-     - Revenue share per package over the lookback window.
-     - Total sessions authorized under each package.
-     - Top performer vs. low-conversion packages.
+2. **Current financial overview:**
+   - Call `get_dashboard_stats` for current earnings, router health and visit or session overview.
+   - Call `get_revenue_breakdown` for hourly revenue trends.
 
-3. **Strategic Assessment:**
-   - Compare package pricing against duration (VND per hour or day).
-   - Evaluate whether unlimited time vs. quota-based packages deliver higher margin.
-   - Cross-reference with `get_revenue_breakdown` to see if package popularity correlates with specific time-of-day traffic.
+3. **Network usage context:**
+   - Call `list_today_sessions` and `list_active_sessions` when the user asks about current access rather than historical sales.
 
 4. **Deliver Recommendations:**
-   - Provide a comparative overview of all packages.
-   - Highlight the #1 revenue driver and any packages with 0 sales.
-   - Give 2-3 specific suggestions (e.g., bundle discounts, adjusting speed tier limits, or retiring obsolete plans).
+   - Separate historical guest sales from current SaaS subscription and wallet revenue.
+   - Do not recommend new guest package prices, voucher campaigns or captive-portal promotions.
+   - Direct operators to Passpoint enrollment, venue grants and SaaS billing for current operations.

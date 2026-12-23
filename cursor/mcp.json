@@ -10,7 +10,6 @@
           "diagnostics:write",
           "session:read",
           "analytics:read",
-          "package:read",
           "blog:read",
           "blog:write",
           "blog:publish",

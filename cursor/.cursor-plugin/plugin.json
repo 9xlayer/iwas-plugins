@@ -2,7 +2,7 @@
   "name": "iwas",
   "displayName": "IWAS",
   "version": "1.0.0",
-  "description": "Intelligent WiFi Access & Presence Service plugin. Diagnose network issues, monitor active hotspot sessions, inspect revenue, and optimize captive portal packages.",
+  "description": "Intelligent WiFi Access & Presence Service plugin. Diagnose network issues, monitor active Passpoint sessions, inspect revenue, and publish content.",
   "author": {
     "name": "9xlayer",
     "email": "support@getiwas.com",

@@ -21,10 +21,10 @@ plus `dist/` by `pnpm plugins:build`.
 ## Included Skills
 
 - **`iwas-network-diagnostics`**: Liveness, FreeRADIUS heartbeat, router telemetry, and error event auditing.
-- **`iwas-session-monitor`**: Live session tracking, online user counts, accounting usage per MAC/device.
-- **`iwas-revenue-digest`**: Periodic revenue breakdown, package sales analytics, and peak-hour detection.
-- **`iwas-package-optimizer`**: Billing package conversion audit, duration tuning, and pricing advice.
-- **`iwas-content-publisher`**: Captive portal blog authoring, announcements, and media assets.
+- **`iwas-session-monitor`**: Live Passpoint session tracking, today's connections, and accounting usage per authorization.
+- **`iwas-revenue-digest`**: Periodic revenue breakdown and peak-hour detection for SaaS, wallet and historical sales.
+- **`iwas-package-optimizer`**: Historical guest package context. Live package tools are retired.
+- **`iwas-content-publisher`**: Blog authoring, announcements, and media assets.
 
 ## Directory Structure
 
@@ -183,7 +183,7 @@ curl -X POST https://getiwas.com/api/auth/oauth2/register \
     "redirect_uris": ["http://localhost:8787/callback"],
     "grant_types": ["authorization_code", "refresh_token"],
     "response_types": ["code"],
-    "scope": "diagnostics:read diagnostics:write session:read analytics:read package:read blog:read blog:write blog:publish offline_access"
+    "scope": "diagnostics:read diagnostics:write session:read analytics:read blog:read blog:write blog:publish offline_access"
   }'
 ```
 
@@ -205,7 +205,7 @@ pnpm mcp:create-client -- \
   --redirect-uri http://localhost:8787/callback \
   --redirect-uri https://www.cursor.com/agents/mcp/oauth/callback \
   --redirect-uri cursor://anysphere.cursor-mcp/oauth/callback \
-  --scopes "diagnostics:read,diagnostics:write,session:read,analytics:read,package:read,blog:read,blog:write,blog:publish,offline_access" \
+  --scopes "diagnostics:read,diagnostics:write,session:read,analytics:read,blog:read,blog:write,blog:publish,offline_access" \
   --apply
 ```
 
@@ -225,7 +225,6 @@ Add the static credentials to your Cursor configuration:
           "diagnostics:write",
           "session:read",
           "analytics:read",
-          "package:read",
           "blog:read",
           "blog:write",
           "blog:publish",
@@ -247,10 +246,9 @@ Add the static credentials to your Cursor configuration:
 | :--- | :--- |
 | `diagnostics:read` | Platform/network health, error events, spans, and FreeRADIUS heartbeat (`iwas-network-diagnostics`). |
 | `diagnostics:write` | Triage issues (resolve/ignore) via diagnostics tools. |
-| `session:read` | Monitor active hotspot sessions, traffic usage per device/MAC (`iwas-session-monitor`). |
-| `analytics:read` | Generate revenue digests, sales breakdown, peak-window analytics (`iwas-revenue-digest`). |
-| `package:read` | Audit WiFi billing packages and duration pricing (`iwas-package-optimizer`). |
-| `blog:read` / `blog:write` / `blog:publish` | Author and publish captive portal announcements (`iwas-content-publisher`). |
+| `session:read` | Monitor active Passpoint sessions and accounting usage (`iwas-session-monitor`). |
+| `analytics:read` | Generate revenue digests, sales breakdown, peak-window analytics (`iwas-revenue-digest`, `iwas-package-optimizer`). |
+| `blog:read` / `blog:write` / `blog:publish` | Author and publish blog articles and venue announcements (`iwas-content-publisher`). |
 | `offline_access` | Enables silent token rotation and background renewal without re-prompting. |
 
 ---

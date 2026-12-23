@@ -3,15 +3,15 @@
 > **IWAS** — Intelligent WiFi Access & Presence Service  
 > **Status:** Pending Review (Submitted to Cursor Marketplace)
 
-Distribute intelligent hotspot diagnostics, live session monitoring, revenue optimization, and content publishing directly into Cursor.
+Distribute Passpoint diagnostics, live session monitoring, revenue reporting, and content publishing directly into Cursor.
 
 ## Features
 
 - **Network Diagnostics (`iwas-network-diagnostics`)**: Comprehensive health checks for IWAS API, FreeRADIUS gateway heartbeat, WireGuard VPN tunnels, and router status.
-- **Session Monitor (`iwas-session-monitor`)**: Real-time hotspot session auditing, online user counts, accounting metrics, and per-device traffic history.
-- **Revenue Digest (`iwas-revenue-digest`)**: Daily and periodic revenue digests, peak sales window analysis, and package sales breakdown.
-- **Package Optimizer (`iwas-package-optimizer`)**: WiFi billing package performance audit, pricing and duration recommendations.
-- **Content Publisher (`iwas-content-publisher`)**: Author and manage captive portal announcements, venue promotions, and news.
+- **Session Monitor (`iwas-session-monitor`)**: Real-time Passpoint session auditing, accounting metrics, and authorization history.
+- **Revenue Digest (`iwas-revenue-digest`)**: Daily and periodic revenue digests and peak-hour analysis for SaaS, wallet and historical sales.
+- **Package Optimizer (`iwas-package-optimizer`)**: Historical guest package context. Live package tools are retired.
+- **Content Publisher (`iwas-content-publisher`)**: Author and manage blog articles, venue announcements, and news.
 
 ## MCP Configuration & Setup in Cursor
 
@@ -26,7 +26,7 @@ Because Cursor's UI does not currently prompt for Initial Access Tokens, product
 
 1. **Ask your IWAS deployment operator** to provision a client ID and secret via:
    ```bash
-   pnpm mcp:create-client -- --client-id cursor --name "Cursor IDE" --redirect-uri http://localhost:8787/callback --redirect-uri https://www.cursor.com/agents/mcp/oauth/callback --redirect-uri cursor://anysphere.cursor-mcp/oauth/callback --scopes "diagnostics:read,diagnostics:write,session:read,analytics:read,package:read,blog:read,blog:write,blog:publish,offline_access" --apply
+   pnpm mcp:create-client -- --client-id cursor --name "Cursor IDE" --redirect-uri http://localhost:8787/callback --redirect-uri https://www.cursor.com/agents/mcp/oauth/callback --redirect-uri cursor://anysphere.cursor-mcp/oauth/callback --scopes "diagnostics:read,diagnostics:write,session:read,analytics:read,blog:read,blog:write,blog:publish,offline_access" --apply
    ```
 
 2. **Configure `.cursor/mcp.json`:**
@@ -43,7 +43,6 @@ Because Cursor's UI does not currently prompt for Initial Access Tokens, product
              "diagnostics:write",
              "session:read",
              "analytics:read",
-             "package:read",
              "blog:read",
              "blog:write",
              "blog:publish",
@@ -82,7 +81,7 @@ curl -X POST https://getiwas.com/api/auth/oauth2/register \
     "redirect_uris": ["http://localhost:8787/callback"],
     "grant_types": ["authorization_code", "refresh_token"],
     "response_types": ["code"],
-    "scope": "diagnostics:read diagnostics:write session:read analytics:read package:read blog:read blog:write blog:publish offline_access"
+    "scope": "diagnostics:read diagnostics:write session:read analytics:read blog:read blog:write blog:publish offline_access"
   }'
 ```
 Use the returned `client_id` and `client_secret` in your `.cursor/mcp.json`.

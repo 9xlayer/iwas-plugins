@@ -43,9 +43,9 @@ export const iwasPluginManifest: PluginManifestConfig = {
   branding: {
     category: 'Business',
     descriptionHuman:
-      'IWAS – Intelligent WiFi Access & Presence Service. Monitor hotspot network, manage packages, audit accounting, and track revenue directly from your AI assistant.',
+      'IWAS – Intelligent WiFi Access & Presence Service. Monitor Passpoint access, audit accounting, track revenue and publish content from your AI assistant.',
     descriptionModel:
-      'IWAS assistant plugin. Enables AI assistants to interact with the IWAS API to query hotspot diagnostics, analyze network revenue, inspect active user sessions, optimize package offerings, and publish content.',
+      'IWAS assistant plugin. Enables AI assistants to query Passpoint diagnostics, analyze revenue, inspect active sessions, review retired guest-sales history, and publish content.',
     logoUrl: 'https://raw.githubusercontent.com/9xlayer/iwas-plugins/main/assets/logo.svg',
     screenshots: [
       'https://getiwas.com/screenshots/diagnostics.jpg',
@@ -68,10 +68,10 @@ export const iwasPluginManifest: PluginManifestConfig = {
     '@IWAS, check network health and diagnose any router or RADIUS issues.',
     '@IWAS, investigate recent system errors and triage open issues.',
     '@IWAS, trace request {requestId} and inspect failure timeline.',
-    '@IWAS, produce a revenue digest and summarize today\'s top performing packages.',
-    '@IWAS, how many active sessions are currently online on the hotspot?',
-    '@IWAS, analyze package performance and suggest optimal promo windows.',
-    '@IWAS, list recent blog posts on the captive portal.',
+    '@IWAS, produce a revenue digest for today.',
+    '@IWAS, how many active Passpoint sessions are currently online?',
+    '@IWAS, explain that guest package sales are retired and summarize current revenue.',
+    '@IWAS, list recent blog posts.',
   ],
   activeSkills: [
     'iwas-network-diagnostics',

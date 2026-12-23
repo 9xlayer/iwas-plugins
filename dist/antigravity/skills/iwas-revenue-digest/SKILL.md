@@ -1,34 +1,23 @@
 ---
 name: iwas-revenue-digest
-description: Produce daily or periodic revenue digests, analyze hourly revenue trends, and identify optimal promo windows for hotspot packages.
+description: Produce daily or periodic SaaS revenue and network operations digests for IWAS subscriptions and retained historical sales.
 ---
 
 # IWAS Revenue Digest Skill
 
 Use this skill when the user asks to:
-- "Summarize revenue for today or this week."
-- "Show peak sales hours and package earnings."
-- "Suggest promotional discount windows based on traffic patterns."
+- "Summarize SaaS revenue and fleet status for today or this week."
+- "Compare current SaaS subscription revenue with retained historical guest sales."
 
 ## Workflow Procedure
 
-1. **High-Level Financial Overview:**
-   - Call `get_dashboard_stats` to retrieve:
-     - `earningsToday`, `earningsChange`
-     - `monthlyRevenue`, `monthlyExpenses`, and `profit`
-     - `activeUsersCount`, `usageGb`
+1. **High-Level Overview:**
+   - Call `get_dashboard_stats` to retrieve active users, SaaS earnings, monthly revenue, and router fleet health.
 
-2. **Granular Revenue Breakdown:**
-   - Call `get_revenue_breakdown` to extract:
-     - `hourlyRevenue`: Identify peak earning hours and low-traffic valleys.
-     - `byPackage`: Rank packages by total revenue generated and count.
-     - `dailyRevenue`: Track multi-day trajectory.
+2. **Revenue Breakdown:**
+   - Call `get_revenue_breakdown` to inspect SaaS revenue and retained historical records.
+   - Treat any remaining package rows as historical guest sales, not a live catalog.
 
-3. **Promotional Intelligence:**
-   - Call `suggest_promo_windows` to discover optimal off-peak discount periods or revenue-boosting opportunities.
-   - Cross-reference with `summarize_package_performance` to identify which packages drive the majority of sales volume.
-
-4. **Deliver Digest Report:**
-   - Provide a clean executive summary including: Total Today, Top Selling Package, and Growth Rate.
-   - Include a concise ASCII or Markdown table showing peak sales time windows.
-   - Present 2-3 actionable revenue recommendations (e.g., flash sales during low-traffic windows).
+3. **Deliver Digest Report:**
+   - Provide a concise executive summary of SaaS performance and fleet status.
+   - Do not recommend voucher campaigns or guest package promotions. Guest WiFi sales are retired.

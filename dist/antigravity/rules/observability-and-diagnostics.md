@@ -10,7 +10,7 @@ When investigating errors, bugs, HTTP 500s, performance slowdowns, or hotspot/ro
    - Call `list_issues({ status: 'open' })` to identify recurring failure clusters, auto-escalated severities, and triage statuses.
    - Call `list_error_events({ limit: 10, statusCode: 500 })` to fetch the recent unhandled exceptions, exact paths, and sanitized stack traces.
    - For an incident with a known `requestId` or `traceId`, invoke `get_error_by_request_id({ requestId })` and `get_mcp_span({ requestId })` to inspect the complete execution timeline.
-   - Call `list_flow_events` for interactive multi-stage journey failures (OAuth, login, package checkout).
+   - Call `list_flow_events` for interactive multi-stage journey failures (OAuth, login, enrollment).
 
 3. **Citing Concrete Evidence:**
    - Never invent failure causes without citing specific error fingerprints, timestamps, status codes, or stack traces returned by the diagnostics tools.

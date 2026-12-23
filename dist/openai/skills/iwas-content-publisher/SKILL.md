@@ -1,12 +1,12 @@
 ---
 name: iwas-content-publisher
-description: Manage and author captive portal announcements, venue promotions, and blog articles via IWAS content tools.
+description: Manage and author blog articles, venue announcements, and media assets via IWAS content tools.
 ---
 
 # IWAS Content Publisher Skill
 
 Use this skill when the user asks to:
-- "Draft or publish an announcement on the captive portal or blog."
+- "Draft or publish a blog article or venue announcement."
 - "List existing blog articles and check their status."
 - "Update an article's title, body, or upload featured media."
 
@@ -17,7 +17,7 @@ Use this skill when the user asks to:
    - If editing a specific post, call `blog_get_post` with the target post ID to read the full content and metadata.
 
 2. **Authoring & Validation:**
-   - Ensure the content aligns with captive portal user experience: concise headlines, clear promotion terms, and mobile-friendly markdown.
+   - Ensure the content fits the public blog: concise headlines, clear announcement terms, and readable markdown.
    - If media/images are needed, always call `blog_import_media` to mirror external images into the IWAS CDN (`cdn.getiwas.com`) before setting `coverUrl`.
 
 3. **SEO & Schema.org Optimization Protocol:**
@@ -53,4 +53,4 @@ Use this skill when the user asks to:
 
 5. **Confirm Execution:**
    - Return the published URL/slug and confirmation of status.
-   - Remind the user if any captive portal refresh or translation counterpart is required.
+   - Remind the user if a translation counterpart is required.

@@ -2,12 +2,12 @@
   "name": "iwas",
   "displayName": "IWAS",
   "version": "1.0.0",
-  "description": "IWAS – Intelligent WiFi Access & Presence Service. Monitor hotspot network, manage packages, audit accounting, and track revenue directly from your AI assistant.",
+  "description": "IWAS – Intelligent WiFi Access & Presence Service. Monitor Passpoint access, audit accounting, track revenue and publish content from your AI assistant.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Check network health and diagnose router or RADIUS issues",
-    "Produce a revenue digest and summarize today's top performing packages",
-    "How many active sessions are currently online on the hotspot?"
+    "Produce a revenue digest for today",
+    "How many active Passpoint sessions are currently online?"
   ],
   "author": {
     "name": "9xlayer",
