@@ -15,9 +15,12 @@ This repository contains multi-platform extensions, tools, skills, and model-con
 | **OpenAI / ChatGPT** | `openai/plugin.json` | Supported |
 | **Cline** | `cline/` | Supported |
 
-Cursor, OpenAI and Claude use the [public IWAS icon](https://getiwas.com/favicon.svg).
-Keep the Cursor marketplace and plugin manifests aligned with the logo URL in
-`config/manifest.config.ts`. Antigravity bundles a copy from `assets/logo.svg`.
+Grok, Cursor, OpenAI and Claude reference the [marketplace icon](https://raw.githubusercontent.com/9xlayer/iwas-plugins/main/assets/logo.svg).
+Antigravity bundles the same [SVG](assets/logo.svg). The dark Passage A1 maskable
+icon reserves 22.5% on each side for circular and rounded crops. Keep the
+full square canvas when uploading. Use the [512 px](assets/logo-512.png)
+or [1024 px](assets/logo-1024.png) export for listings that require PNG.
+Keep the Cursor manifests aligned with `config/manifest.config.ts`.
 Run `pnpm plugins:build` from the IWAS monorepo root to refresh the bundles.
 
 ## Included Skills
@@ -40,7 +43,9 @@ iwas-plugins/
 │   ├── plugin.json                 # Claude plugin manifest (+ shared logo metadata)
 │   └── marketplace.json            # Claude marketplace (owner email + homepage)
 ├── assets/
-│   └── logo.svg                    # Local copy of the public icon for Antigravity
+│   ├── logo.svg                    # Shared marketplace icon
+│   ├── logo-512.png
+│   └── logo-1024.png
 ├── antigravity/                    # Antigravity plugin package
 │   ├── plugin.json                 # Antigravity manifest
 │   ├── mcp_config.json             # Antigravity MCP config

@@ -18,7 +18,7 @@
     "presence",
     "billing"
   ],
-  "logo": "https://getiwas.com/favicon.svg",
+  "logo": "https://raw.githubusercontent.com/9xlayer/iwas-plugins/main/assets/logo.svg",
   "variables": {
     "type": "object",
     "properties": {

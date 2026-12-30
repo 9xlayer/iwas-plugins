@@ -46,7 +46,7 @@ export const iwasPluginManifest: PluginManifestConfig = {
       'Monitor IWAS Passpoint connectivity, Presence visits, webhook failures, sessions and revenue. Review or publish news with explicit approval.',
     descriptionModel:
       'Use IWAS to inspect venue routers, Passpoint enrollment, Presence visits, webhook deliveries, subscription usage, diagnostics, sessions and revenue. Confirm any content changes before writing.',
-    logoUrl: 'https://getiwas.com/favicon.svg',
+    logoUrl: 'https://raw.githubusercontent.com/9xlayer/iwas-plugins/main/assets/logo.svg',
     screenshots: [
       'https://getiwas.com/screenshots/diagnostics.jpg',
       'https://getiwas.com/screenshots/revenue.jpg',

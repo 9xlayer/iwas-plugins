@@ -13,7 +13,7 @@
       "name": "iwas",
       "source": ".",
       "description": "Monitor IWAS Passpoint connectivity, Presence visits, webhook failures, sessions and revenue. Review or publish news with explicit approval.",
-      "logo": "https://getiwas.com/favicon.svg"
+      "logo": "https://raw.githubusercontent.com/9xlayer/iwas-plugins/main/assets/logo.svg"
     }
   ]
 }
