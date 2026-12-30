@@ -30,10 +30,9 @@ The optional stdio CLI has its own version independent of the plugin release.
 ## OpenAI private testing
 
 Run `pnpm plugins:build:openai` in the IWAS monorepo. The ZIP includes all seven
-skills, including Content Publisher. Its OAuth request includes the same seven
-reads, two writes, blog publishing and renewal as the other full bundles.
-Only eligible reads and renewal start selected. Existing connections need fresh
-consent for additional access. Account and organization limits still apply.
+skills, including Content Publisher. Diagnostics, blog editing and publishing
+require fresh consent. Account and organization limits still apply. Retry a
+blocked write only after approval.
 
 In [ChatGPT Plugins](https://chatgpt.com/plugins), add a custom MCP server at
 `https://getiwas.com/mcp` using OAuth. Test `read_service_health` first. Use a
@@ -42,7 +41,7 @@ connection alone does not install the packaged skills.
 
 The OpenAI ZIP uses the registered client `iwas-openai` with `client_secret_basic`.
 Enter the secret only in the OpenAI dashboard. The ZIP pins the MCP resource
-and six read scopes plus `offline_access` in `baseScopes`. Keep the full client
+and six read scopes plus `offline_access` in `baseScopes`. Keep the eleven-scope
 allowlist for role-eligible tool-level authorization. An empty `defaultScopes` array avoids
 adding other provider defaults. Preserve the server-level
 `extensions.com.openai.auth` required by the [OpenAI upload guide](https://developers.openai.com/plugins/deploy/submission).
@@ -284,7 +283,7 @@ Add the static credentials to your Cursor configuration:
 
 Register the **All plugin tools** profile once for the seven-skill bundle. Before switching an existing client, review the difference in **System Admin → AI Agents**. Users reconnect to approve additional scopes. Eligible reads and renewal are selected by default. Users may decline renewal. Issue triage requires explicit `diagnostics:write`. Publishing requires both `blog:write` and `blog:publish`. IWAS still checks account roles and organization access.
 
-Cursor, Claude Code and ChatGPT include this request in their manifests. Grok Terminal and Antigravity send a public discovery header so IWAS can suggest the same request in the initial 401 response. A host may ignore the suggestion. A matching managed profile supplies the request only when the host omits scopes. If the host sends fewer scopes, reconnect with the required request or use an approved CLI connection. Claude Desktop has a separate read-only preset.
+Cursor and Claude Code request the full profile in their manifests. ChatGPT Directory starts with six reads and renewal. Grok Terminal and Antigravity send a public discovery header so IWAS can suggest the full profile in the initial 401 response. A host may ignore the suggestion. A matching managed profile supplies the request only when the host omits scopes. If the host sends fewer scopes, reconnect with the required request or use an approved CLI connection. Claude Desktop has a separate read-only preset.
 
 
 | Scope | Capability |
