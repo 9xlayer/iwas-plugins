@@ -46,7 +46,7 @@ export const iwasPluginManifest: PluginManifestConfig = {
       'IWAS – Intelligent WiFi Access & Presence Service. Monitor Passpoint access, audit accounting, track revenue and publish content from your AI assistant.',
     descriptionModel:
       'IWAS assistant plugin. Enables AI assistants to query Passpoint diagnostics, analyze revenue, inspect active sessions, review retired guest-sales history, and publish content.',
-    logoUrl: 'https://raw.githubusercontent.com/9xlayer/iwas-plugins/main/assets/logo.svg',
+    logoUrl: 'https://getiwas.com/favicon.svg',
     screenshots: [
       'https://getiwas.com/screenshots/diagnostics.jpg',
       'https://getiwas.com/screenshots/revenue.jpg',

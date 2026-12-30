@@ -14,9 +14,10 @@ This repository contains multi-platform extensions, tools, skills, and model-con
 | **OpenAI / ChatGPT** | `openai/plugin.json` | Supported |
 | **Cline** | `cline/` | Supported |
 
-Shared branding (`logoUrl`, `contact_email`, screenshots) is defined once in
-`config/manifest.config.ts` and written into Cursor / OpenAI / Claude / Antigravity sources
-plus `dist/` by `pnpm plugins:build`.
+Cursor, OpenAI and Claude use the [public IWAS icon](https://getiwas.com/favicon.svg).
+Keep the Cursor marketplace and plugin manifests aligned with the logo URL in
+`config/manifest.config.ts`. Antigravity bundles a copy from `assets/logo.svg`.
+Run `pnpm plugins:build` from the IWAS monorepo root to refresh the bundles.
 
 ## Included Skills
 
@@ -36,7 +37,7 @@ iwas-plugins/
 │   ├── plugin.json                 # Claude plugin manifest (+ shared logo metadata)
 │   └── marketplace.json            # Claude marketplace (owner email + homepage)
 ├── assets/
-│   └── logo.svg                    # Shared brand mark (Cursor / OpenAI / Claude / Antigravity)
+│   └── logo.svg                    # Local copy of the public icon for Antigravity
 ├── antigravity/                    # Antigravity plugin package
 │   ├── plugin.json                 # Antigravity manifest
 │   ├── mcp_config.json             # Antigravity MCP config
