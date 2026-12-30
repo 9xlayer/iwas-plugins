@@ -40,8 +40,10 @@ In [ChatGPT Plugins](https://chatgpt.com/plugins), add a custom MCP server at
 dedicated account with sample data for tenant-specific workflows. Testing the
 connection alone does not install the packaged skills.
 
-The ZIP uses OAuth client metadata discovery (CIMD). It pins the MCP resource
-and the shared scope list in `baseScopes`. An empty `defaultScopes` array avoids
+The OpenAI ZIP uses the registered client `iwas-openai` with `client_secret_basic`.
+Enter the secret only in the OpenAI dashboard. The ZIP pins the MCP resource
+and six read scopes plus `offline_access` in `baseScopes`. Keep the full client
+allowlist for role-eligible tool-level authorization. An empty `defaultScopes` array avoids
 adding other provider defaults. Preserve the server-level
 `extensions.com.openai.auth` required by the [OpenAI upload guide](https://developers.openai.com/plugins/deploy/submission).
 The base Agent Plugins 1.0.0 MCP schema rejects this vendor extension.

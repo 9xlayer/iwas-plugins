@@ -11,7 +11,9 @@
             "authorizationUrl": "https://getiwas.com/api/auth/oauth2/authorize",
             "tokenUrl": "https://getiwas.com/api/auth/oauth2/token",
             "client": {
-              "mode": "cimd"
+              "mode": "provided",
+              "clientId": "iwas-openai",
+              "tokenEndpointAuthMethod": "client_secret_basic"
             },
             "resource": "https://getiwas.com/mcp",
             "baseScopes": [
@@ -21,10 +23,6 @@
               "analytics:read",
               "subscription:read",
               "blog:read",
-              "diagnostics:read",
-              "blog:write",
-              "blog:publish",
-              "diagnostics:write",
               "offline_access"
             ],
             "defaultScopes": []
