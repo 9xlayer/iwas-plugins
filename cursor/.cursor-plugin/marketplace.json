@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Official Cursor plugins for IWAS Intelligent WiFi Access & Presence Service",
-    "version": "1.0.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "iwas",
       "source": ".",
-      "description": "Intelligent WiFi Access & Presence Service assistant plugin for hotspot health, session monitoring, and revenue analysis.",
+      "description": "Monitor IWAS Passpoint connectivity, Presence visits, webhook failures, sessions and revenue. Review or publish news with explicit approval.",
       "logo": "https://getiwas.com/favicon.svg"
     }
   ]

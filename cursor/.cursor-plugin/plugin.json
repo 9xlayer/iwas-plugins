@@ -1,8 +1,8 @@
 {
   "name": "iwas",
   "displayName": "IWAS",
-  "version": "1.0.0",
-  "description": "Intelligent WiFi Access & Presence Service plugin. Diagnose network issues, monitor active Passpoint sessions, inspect revenue, and publish content.",
+  "version": "1.2.0",
+  "description": "Monitor IWAS Passpoint connectivity, Presence visits, webhook failures, sessions and revenue. Review or publish news with explicit approval.",
   "author": {
     "name": "9xlayer",
     "email": "support@getiwas.com",
@@ -12,7 +12,7 @@
   "keywords": [
     "iwas",
     "wifi",
-    "hotspot",
+    "passpoint",
     "radius",
     "network",
     "presence",
@@ -30,9 +30,11 @@
       "CLIENT_SECRET": {
         "type": "string",
         "title": "OAuth client secret",
-        "description": "Static OAuth client secret for the Cursor MCP client."
+        "description": "Secret for a confidential OAuth client. Leave unset for public PKCE clients."
       }
     },
-    "required": ["CLIENT_ID", "CLIENT_SECRET"]
+    "required": [
+      "CLIENT_ID"
+    ]
   }
 }

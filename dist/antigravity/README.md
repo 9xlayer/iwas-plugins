@@ -9,8 +9,10 @@ This plugin packages IWAS skills, workspace rules, and MCP configurations into a
 ### Skills
 - `iwas-network-diagnostics`: Liveness, FreeRADIUS heartbeat, router telemetry, and error event auditing.
 - `iwas-session-monitor`: Live session tracking, online user counts, accounting usage per MAC/device.
-- `iwas-revenue-digest`: Periodic revenue breakdown, package sales analytics, and peak-hour detection.
-- `iwas-package-optimizer`: Billing package conversion audit, duration tuning, and pricing advice.
+- `iwas-revenue-digest`: Periodic revenue breakdown, subscription usage, and peak-hour detection.
+- `iwas-passpoint` checks venue connectivity and enrollment.
+- `iwas-presence` summarizes visits within an authorized venue.
+- `iwas-webhooks` investigates failed deliveries.
 - `iwas-content-publisher`: Captive portal blog authoring, announcements, and media assets.
 
 ### Rules

@@ -34,7 +34,7 @@ export const iwasPluginManifest: PluginManifestConfig = {
   id: 'iwas',
   name: 'IWAS',
   fullName: 'IWAS – Intelligent WiFi Access & Presence Service',
-  version: '1.0.0',
+  version: '1.2.0',
   developer: {
     name: '9xlayer',
     website: 'https://getiwas.com',
@@ -43,9 +43,9 @@ export const iwasPluginManifest: PluginManifestConfig = {
   branding: {
     category: 'Business',
     descriptionHuman:
-      'IWAS – Intelligent WiFi Access & Presence Service. Monitor Passpoint access, audit accounting, track revenue and publish content from your AI assistant.',
+      'Monitor IWAS Passpoint connectivity, Presence visits, webhook failures, sessions and revenue. Review or publish news with explicit approval.',
     descriptionModel:
-      'IWAS assistant plugin. Enables AI assistants to query Passpoint diagnostics, analyze revenue, inspect active sessions, review retired guest-sales history, and publish content.',
+      'Use IWAS to inspect venue routers, Passpoint enrollment, Presence visits, webhook deliveries, subscription usage, diagnostics, sessions and revenue. Confirm any content changes before writing.',
     logoUrl: 'https://getiwas.com/favicon.svg',
     screenshots: [
       'https://getiwas.com/screenshots/diagnostics.jpg',
@@ -70,14 +70,18 @@ export const iwasPluginManifest: PluginManifestConfig = {
     '@IWAS, trace request {requestId} and inspect failure timeline.',
     '@IWAS, produce a revenue digest for today.',
     '@IWAS, how many active Passpoint sessions are currently online?',
-    '@IWAS, explain that guest package sales are retired and summarize current revenue.',
+    '@IWAS, check Passpoint enrollment and router health at my venue.',
+    '@IWAS, summarize Presence visits for the last seven days.',
+    '@IWAS, investigate failed webhook deliveries over the last 24 hours.',
     '@IWAS, list recent blog posts.',
   ],
   activeSkills: [
     'iwas-network-diagnostics',
     'iwas-revenue-digest',
     'iwas-session-monitor',
-    'iwas-package-optimizer',
+    'iwas-passpoint',
+    'iwas-presence',
+    'iwas-webhooks',
     'iwas-content-publisher',
   ],
 };

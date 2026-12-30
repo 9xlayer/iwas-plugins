@@ -4,14 +4,14 @@
     "name": "9xlayer",
     "email": "support@getiwas.com"
   },
-  "version": "1.0.0",
-  "description": "IWAS – Intelligent WiFi Access & Presence Service. Monitor Passpoint access, audit accounting, track revenue and publish content from your AI assistant.",
+  "version": "1.2.0",
+  "description": "Monitor IWAS Passpoint connectivity, Presence visits, webhook failures, sessions and revenue. Review or publish news with explicit approval.",
   "plugins": [
     {
       "name": "iwas",
       "source": "./",
-      "description": "IWAS – Intelligent WiFi Access & Presence Service. Monitor Passpoint access, audit accounting, track revenue and publish content from your AI assistant.",
-      "version": "1.0.0",
+      "description": "Monitor IWAS Passpoint connectivity, Presence visits, webhook failures, sessions and revenue. Review or publish news with explicit approval.",
+      "version": "1.2.0",
       "author": {
         "name": "9xlayer",
         "email": "support@getiwas.com"

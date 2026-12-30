@@ -1,6 +1,7 @@
 # IWAS Cursor Plugin
 
-> **IWAS** — Intelligent WiFi Access & Presence Service  
+> **IWAS** — Intelligent WiFi Access & Presence Service
+>
 > **Status:** Pending Review (Submitted to Cursor Marketplace)
 
 Distribute Passpoint diagnostics, live session monitoring, revenue reporting, and content publishing directly into Cursor.
@@ -10,7 +11,9 @@ Distribute Passpoint diagnostics, live session monitoring, revenue reporting, an
 - **Network Diagnostics (`iwas-network-diagnostics`)**: Comprehensive health checks for IWAS API, FreeRADIUS gateway heartbeat, WireGuard VPN tunnels, and router status.
 - **Session Monitor (`iwas-session-monitor`)**: Real-time Passpoint session auditing, accounting metrics, and authorization history.
 - **Revenue Digest (`iwas-revenue-digest`)**: Daily and periodic revenue digests and peak-hour analysis for SaaS, wallet and historical sales.
-- **Package Optimizer (`iwas-package-optimizer`)**: Historical guest package context. Live package tools are retired.
+- `iwas-passpoint` checks venue connectivity and enrollment.
+- `iwas-presence` summarizes visits within an authorized venue.
+- `iwas-webhooks` investigates failed deliveries.
 - **Content Publisher (`iwas-content-publisher`)**: Author and manage blog articles, venue announcements, and news.
 
 ## MCP Configuration & Setup in Cursor
@@ -20,16 +23,20 @@ IWAS connects to Cursor via **OAuth 2.1** over SSE and HTTP at:
 https://getiwas.com/mcp
 ```
 
+Use the plugin settings to enter the registered client ID. Provide a secret only for confidential clients. For a public PKCE client using manual configuration, omit the secret field. Keep credentials outside shared project files.
+
+Default access covers read operations and refresh. For an approved change, add only the necessary `diagnostics:write`, `blog:write` or `blog:publish` permission to both the registration and the client, then authorize again. Revoke older grants if switching to read-only access.
+
 ### 1. Production Setup (Static Credentials — Recommended)
 
 Because Cursor's UI does not currently prompt for Initial Access Tokens, production environments use pre-registered static credentials:
 
 1. **Ask your IWAS deployment operator** to provision a client ID and secret via:
    ```bash
-   pnpm mcp:create-client -- --client-id cursor --name "Cursor IDE" --redirect-uri http://localhost:8787/callback --redirect-uri https://www.cursor.com/agents/mcp/oauth/callback --redirect-uri cursor://anysphere.cursor-mcp/oauth/callback --scopes "diagnostics:read,diagnostics:write,session:read,analytics:read,blog:read,blog:write,blog:publish,offline_access" --apply
+   pnpm mcp:create-client -- --client-id cursor --name "Cursor IDE" --redirect-uri http://localhost:8787/callback --redirect-uri https://www.cursor.com/agents/mcp/oauth/callback --redirect-uri cursor://anysphere.cursor-mcp/oauth/callback --scopes "diagnostics:read,location:read,router:read,session:read,analytics:read,subscription:read,blog:read,offline_access" --apply
    ```
 
-2. **Configure `.cursor/mcp.json`:**
+2. **For manual setup, configure the server in your private Cursor settings. Avoid a duplicate plugin connection.**
    ```json
    {
      "mcpServers": {
@@ -40,12 +47,12 @@ Because Cursor's UI does not currently prompt for Initial Access Tokens, product
            "CLIENT_SECRET": "<your-client-secret>",
            "scopes": [
              "diagnostics:read",
-             "diagnostics:write",
+             "location:read",
+             "router:read",
              "session:read",
              "analytics:read",
              "blog:read",
-             "blog:write",
-             "blog:publish",
+             "subscription:read",
              "offline_access"
            ]
          }
@@ -81,7 +88,7 @@ curl -X POST https://getiwas.com/api/auth/oauth2/register \
     "redirect_uris": ["http://localhost:8787/callback"],
     "grant_types": ["authorization_code", "refresh_token"],
     "response_types": ["code"],
-    "scope": "diagnostics:read diagnostics:write session:read analytics:read blog:read blog:write blog:publish offline_access"
+    "scope": "diagnostics:read location:read router:read session:read analytics:read subscription:read blog:read offline_access"
   }'
 ```
 Use the returned `client_id` and `client_secret` in your `.cursor/mcp.json`.

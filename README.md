@@ -8,6 +8,7 @@ This repository contains multi-platform extensions, tools, skills, and model-con
 
 | Platform | Manifest & Location | Status |
 | --- | --- | --- |
+| **Grok** | [Installation and OAuth](dist/grok/README.md) | Install from source |
 | **Cursor Marketplace** | `.cursor-plugin/marketplace.json`, `cursor/` | Pending Review (Submitted) |
 | **Google Antigravity** | `antigravity/plugin.json`, `antigravity/` | Supported |
 | **Anthropic Claude** | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | Supported |
@@ -24,7 +25,9 @@ Run `pnpm plugins:build` from the IWAS monorepo root to refresh the bundles.
 - **`iwas-network-diagnostics`**: Liveness, FreeRADIUS heartbeat, router telemetry, and error event auditing.
 - **`iwas-session-monitor`**: Live Passpoint session tracking, today's connections, and accounting usage per authorization.
 - **`iwas-revenue-digest`**: Periodic revenue breakdown and peak-hour detection for SaaS, wallet and historical sales.
-- **`iwas-package-optimizer`**: Historical guest package context. Live package tools are retired.
+- `iwas-passpoint` checks venue connectivity and enrollment.
+- `iwas-presence` summarizes visits within an authorized venue.
+- `iwas-webhooks` investigates failed deliveries.
 - **`iwas-content-publisher`**: Blog authoring, announcements, and media assets.
 
 ## Directory Structure
@@ -53,9 +56,11 @@ iwas-plugins/
 │   ├── hooks/
 │   ├── skills/
 │   └── mcp.json
+├── grok/                           # Source for the Grok setup guide
 ├── dist/
 │   ├── antigravity/                # Distributable Antigravity plugin package
 │   ├── cursor/                     # Built copy of cursor/ (+ refreshed skills)
+│   ├── grok/                       # Installable Grok bundle
 │   ├── claude/
 │   ├── openai/
 │   └── iwas-openai-plugin.zip
@@ -95,8 +100,8 @@ Antigravity discovers plugins either within a customization root (`.agents/plugi
    - `plugins/cursor`
    - `plugins/dist/cursor`
    - `plugins/` (repo marketplace → loads `./cursor`)
-4. Open **Plugins → Configure** on the IWAS plugin and set `CLIENT_ID` / `CLIENT_SECRET`
-   (provision with `pnpm mcp:create-client` — Cursor does not support CIMD; production requires static credentials).
+4. Open **Plugins → Configure** on the IWAS plugin and set `CLIENT_ID` and the secret for confidential clients
+   (provision with `pnpm mcp:create-client`).
 
 ## MCP Client Configuration & Authentication
 
@@ -184,7 +189,7 @@ curl -X POST https://getiwas.com/api/auth/oauth2/register \
     "redirect_uris": ["http://localhost:8787/callback"],
     "grant_types": ["authorization_code", "refresh_token"],
     "response_types": ["code"],
-    "scope": "diagnostics:read diagnostics:write session:read analytics:read blog:read blog:write blog:publish offline_access"
+    "scope": "diagnostics:read location:read router:read session:read analytics:read subscription:read blog:read offline_access"
   }'
 ```
 
@@ -206,7 +211,7 @@ pnpm mcp:create-client -- \
   --redirect-uri http://localhost:8787/callback \
   --redirect-uri https://www.cursor.com/agents/mcp/oauth/callback \
   --redirect-uri cursor://anysphere.cursor-mcp/oauth/callback \
-  --scopes "diagnostics:read,diagnostics:write,session:read,analytics:read,blog:read,blog:write,blog:publish,offline_access" \
+  --scopes "diagnostics:read,location:read,router:read,session:read,analytics:read,subscription:read,blog:read,offline_access" \
   --apply
 ```
 
@@ -223,12 +228,12 @@ Add the static credentials to your Cursor configuration:
         "CLIENT_SECRET": "<your-provisioned-client-secret>",
         "scopes": [
           "diagnostics:read",
-          "diagnostics:write",
+          "location:read",
+          "router:read",
           "session:read",
           "analytics:read",
           "blog:read",
-          "blog:write",
-          "blog:publish",
+          "subscription:read",
           "offline_access"
         ]
       }
@@ -243,12 +248,17 @@ Add the static credentials to your Cursor configuration:
 
 ### Scope Catalog Reference
 
+The Cursor defaults grant read access and request refresh support. Add `diagnostics:write`, `blog:write` or `blog:publish` only for approved operations. Update both the registered client and client configuration, then authorize again. Existing grants may need to be revoked.
+
+
 | Scope | Capability |
 | :--- | :--- |
 | `diagnostics:read` | Platform/network health, error events, spans, and FreeRADIUS heartbeat (`iwas-network-diagnostics`). |
+| `location:read` / `router:read` | Resolve venues and inspect router connectivity. |
+| `subscription:read` | Inspect subscription limits and usage. |
 | `diagnostics:write` | Triage issues (resolve/ignore) via diagnostics tools. |
 | `session:read` | Monitor active Passpoint sessions and accounting usage (`iwas-session-monitor`). |
-| `analytics:read` | Generate revenue digests, sales breakdown, peak-window analytics (`iwas-revenue-digest`, `iwas-package-optimizer`). |
+| `analytics:read` | Inspect revenue, Presence visits and webhook deliveries (`iwas-revenue-digest`, `iwas-presence`, `iwas-webhooks`). |
 | `blog:read` / `blog:write` / `blog:publish` | Author and publish blog articles and venue announcements (`iwas-content-publisher`). |
 | `offline_access` | Enables silent token rotation and background renewal without re-prompting. |
 
@@ -256,9 +266,10 @@ Add the static credentials to your Cursor configuration:
 
 ## Validation
 
-Verify Cursor marketplace compliance:
+Validate the Grok bundle and Cursor marketplace manifest.
 
 ```bash
+grok plugin validate "$PWD/dist/grok"
 node scripts/validate-template.mjs
 ```
 
