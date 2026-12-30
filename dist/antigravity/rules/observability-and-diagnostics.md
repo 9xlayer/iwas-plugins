@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: Use for IWAS troubleshooting, error investigation, network anomalies and performance diagnosis.
+---
+
 # Observability & Diagnostics Protocol
 
 When investigating errors, bugs, HTTP 500s, performance slowdowns, or hotspot/router anomalies in IWAS:

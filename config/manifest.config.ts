@@ -34,7 +34,7 @@ export const iwasPluginManifest: PluginManifestConfig = {
   id: 'iwas',
   name: 'IWAS',
   fullName: 'IWAS – Intelligent WiFi Access & Presence Service',
-  version: '1.2.0',
+  version: '1.3.0',
   developer: {
     name: '9xlayer',
     website: 'https://getiwas.com',

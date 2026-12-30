@@ -1,7 +1,10 @@
 {
   "mcpServers": {
     "iwas": {
-      "url": "https://getiwas.com/mcp"
+      "url": "https://getiwas.com/mcp",
+      "headers": {
+        "x-iwas-mcp-profile": "plugin"
+      }
     }
   }
 }

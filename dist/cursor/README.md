@@ -25,7 +25,7 @@ https://getiwas.com/mcp
 
 Use the plugin settings to enter the registered client ID. Provide a secret only for confidential clients. For a public PKCE client using manual configuration, omit the secret field. Keep credentials outside shared project files.
 
-Default access covers read operations and refresh. For an approved change, add only the necessary `diagnostics:write`, `blog:write` or `blog:publish` permission to both the registration and the client, then authorize again. Revoke older grants if switching to read-only access.
+Register the **All plugin tools** profile once for the seven-skill bundle. Before switching an existing client, review the difference in **System Admin → AI Agents**. Users reconnect to approve additional scopes. Eligible reads and renewal are selected by default. Users may decline renewal. Issue triage requires explicit `diagnostics:write`. Publishing requires both `blog:write` and `blog:publish`. IWAS still checks account roles and organization access.
 
 ### 1. Production Setup (Static Credentials — Recommended)
 
@@ -33,7 +33,7 @@ Because Cursor's UI does not currently prompt for Initial Access Tokens, product
 
 1. **Ask your IWAS deployment operator** to provision a client ID and secret via:
    ```bash
-   pnpm mcp:create-client -- --client-id cursor --name "Cursor IDE" --redirect-uri http://localhost:8787/callback --redirect-uri https://www.cursor.com/agents/mcp/oauth/callback --redirect-uri cursor://anysphere.cursor-mcp/oauth/callback --scopes "diagnostics:read,location:read,router:read,session:read,analytics:read,subscription:read,blog:read,offline_access" --apply
+   pnpm mcp:create-client -- --client-id cursor --name "Cursor IDE" --redirect-uri http://localhost:8787/callback --redirect-uri https://www.cursor.com/agents/mcp/oauth/callback --redirect-uri cursor://anysphere.cursor-mcp/oauth/callback --scopes "location:read,router:read,session:read,analytics:read,subscription:read,blog:read,diagnostics:read,blog:write,blog:publish,diagnostics:write,offline_access" --apply
    ```
 
 2. **For manual setup, configure the server in your private Cursor settings. Avoid a duplicate plugin connection.**
@@ -46,13 +46,16 @@ Because Cursor's UI does not currently prompt for Initial Access Tokens, product
            "CLIENT_ID": "cursor",
            "CLIENT_SECRET": "<your-client-secret>",
            "scopes": [
-             "diagnostics:read",
              "location:read",
              "router:read",
              "session:read",
              "analytics:read",
-             "blog:read",
              "subscription:read",
+             "blog:read",
+             "diagnostics:read",
+             "blog:write",
+             "blog:publish",
+             "diagnostics:write",
              "offline_access"
            ]
          }
@@ -88,7 +91,7 @@ curl -X POST https://getiwas.com/api/auth/oauth2/register \
     "redirect_uris": ["http://localhost:8787/callback"],
     "grant_types": ["authorization_code", "refresh_token"],
     "response_types": ["code"],
-    "scope": "diagnostics:read location:read router:read session:read analytics:read subscription:read blog:read offline_access"
+    "scope": "location:read router:read session:read analytics:read subscription:read blog:read diagnostics:read blog:write blog:publish diagnostics:write offline_access"
   }'
 ```
 Use the returned `client_id` and `client_secret` in your `.cursor/mcp.json`.

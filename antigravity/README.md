@@ -22,6 +22,16 @@ This plugin packages IWAS skills, workspace rules, and MCP configurations into a
 ### MCP Integration
 - Connects directly to the IWAS Model Context Protocol endpoint at `https://getiwas.com/mcp` via SSE.
 
+## OAuth permissions
+
+Version 1.3.0 sends `x-iwas-mcp-profile: plugin` to ask IWAS for the shared OAuth scope list in its initial challenge. This public header never grants access. The remote host controls the request. For a managed client, choose **All plugin tools** in IWAS. This profile applies when the host omits scopes. Eligible reads and renewal start selected. Enable issue triage, blog writing or publishing only when needed and permitted by your role.
+
+If the host sends a narrower request, repeating it cannot add permissions. Reconnect with the needed scopes. For a local stdio alternative, use an approved device client that permits the following request, then configure the host to run `npx -y @iwas/mcp@1.2.0 mcp` instead of the remote entry.
+
+```sh
+npx -y @iwas/mcp@1.2.0 login --scopes "location:read router:read session:read analytics:read subscription:read blog:read diagnostics:read blog:write blog:publish diagnostics:write offline_access"
+```
+
 ## Installation in Antigravity
 
 ### Option 1: Workspace Direct (Recommended for Project Repositories)

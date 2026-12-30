@@ -1,6 +1,6 @@
 {
   "name": "iwas",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Monitor IWAS Passpoint connectivity, Presence visits, webhook failures, sessions and revenue. Review or publish news with explicit approval.",
   "author": {
     "name": "9xlayer",

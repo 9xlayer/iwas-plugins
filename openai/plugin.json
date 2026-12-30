@@ -1,46 +1,41 @@
 {
-  "schema_version": "v1",
-  "name_for_human": "IWAS",
-  "name_for_model": "iwas",
-  "description_for_human": "Monitor IWAS Passpoint connectivity, Presence visits, webhook failures, sessions and revenue. Review or publish news with explicit approval.",
-  "description_for_model": "Use IWAS to inspect venue routers, Passpoint enrollment, Presence visits, webhook deliveries, subscription usage, diagnostics, sessions and revenue. Confirm any content changes before writing.",
-  "auth": {
-    "type": "oauth",
-    "authorization_url": "https://getiwas.com/api/auth/oauth2/authorize",
-    "client_url": "https://getiwas.com/api/auth/oauth2/token",
-    "scope": "offline_access",
-    "authorization_content_type": "application/json"
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "iwas",
+  "version": "1.3.0",
+  "description": "Monitor IWAS Passpoint connectivity, Presence visits, webhook failures, sessions and revenue. Review or publish news with explicit approval.",
+  "author": {
+    "name": "9xlayer",
+    "email": "support@getiwas.com",
+    "url": "https://getiwas.com"
   },
-  "mcp_server": "mcp.json",
-  "logo_url": "https://raw.githubusercontent.com/9xlayer/iwas-plugins/main/assets/logo.svg",
-  "contact_email": "support@getiwas.com",
-  "legal_info_url": "https://getiwas.com/terms",
-  "privacy_policy_url": "https://getiwas.com/privacy",
-  "skills": [
-    "iwas-network-diagnostics",
-    "iwas-revenue-digest",
-    "iwas-session-monitor",
-    "iwas-passpoint",
-    "iwas-presence",
-    "iwas-webhooks",
-    "iwas-content-publisher"
+  "homepage": "https://getiwas.com",
+  "repository": "https://github.com/9xlayer/iwas-plugins",
+  "license": "MIT",
+  "keywords": [
+    "wifi",
+    "passpoint",
+    "network monitoring",
+    "publishing"
   ],
-  "starter_prompts": [
-    "@IWAS, check network health and diagnose any router or RADIUS issues.",
-    "@IWAS, investigate recent system errors and triage open issues.",
-    "@IWAS, trace request {requestId} and inspect failure timeline.",
-    "@IWAS, produce a revenue digest for today.",
-    "@IWAS, how many active Passpoint sessions are currently online?",
-    "@IWAS, check Passpoint enrollment and router health at my venue.",
-    "@IWAS, summarize Presence visits for the last seven days.",
-    "@IWAS, investigate failed webhook deliveries over the last 24 hours.",
-    "@IWAS, list recent blog posts."
-  ],
-  "screenshots": [
-    "https://getiwas.com/screenshots/diagnostics.jpg",
-    "https://getiwas.com/screenshots/revenue.jpg",
-    "https://getiwas.com/screenshots/sessions.jpg"
-  ],
-  "category": "Business",
-  "version": "1.2.0"
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "IWAS",
+        "shortDescription": "Monitor WiFi and manage news",
+        "longDescription": "Monitor IWAS Passpoint connectivity, Presence visits, webhook failures, sessions and revenue. Review or publish news with explicit approval.",
+        "developerName": "9xlayer",
+        "category": "Business",
+        "websiteURL": "https://getiwas.com",
+        "privacyPolicyURL": "https://getiwas.com/privacy",
+        "termsOfServiceURL": "https://getiwas.com/terms",
+        "defaultPrompt": [
+          "Check the health of my IWAS service.",
+          "Summarize today’s active Passpoint sessions without personal identifiers.",
+          "Review recent news and suggest a draft for my approval."
+        ],
+        "composerIcon": "./assets/logo-512.png",
+        "logo": "./assets/logo-512.png"
+      }
+    }
+  }
 }

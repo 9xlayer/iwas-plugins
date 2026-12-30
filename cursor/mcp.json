@@ -6,13 +6,16 @@
         "CLIENT_ID": "${CLIENT_ID}",
         "CLIENT_SECRET": "${CLIENT_SECRET}",
         "scopes": [
-          "diagnostics:read",
           "location:read",
           "router:read",
           "session:read",
           "analytics:read",
           "subscription:read",
           "blog:read",
+          "diagnostics:read",
+          "blog:write",
+          "blog:publish",
+          "diagnostics:write",
           "offline_access"
         ]
       }

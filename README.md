@@ -12,16 +12,40 @@ This repository contains multi-platform extensions, tools, skills, and model-con
 | **Cursor Marketplace** | `.cursor-plugin/marketplace.json`, `cursor/` | Pending Review (Submitted) |
 | **Google Antigravity** | `antigravity/plugin.json`, `antigravity/` | Supported |
 | **Anthropic Claude** | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | Supported |
-| **OpenAI / ChatGPT** | `openai/plugin.json` | Supported |
+| **OpenAI / ChatGPT** | [Agent Plugins ZIP](dist/iwas-openai-plugin.zip) | Private testing |
 | **Cline** | `cline/` | Supported |
 
-Grok, Cursor, OpenAI and Claude reference the [marketplace icon](https://raw.githubusercontent.com/9xlayer/iwas-plugins/main/assets/logo.svg).
+Grok, Cursor and Claude reference the [marketplace icon](https://raw.githubusercontent.com/9xlayer/iwas-plugins/main/assets/logo.svg).
+OpenAI bundles the 512 px PNG.
 Antigravity bundles the same [SVG](assets/logo.svg). The dark Passage A1 maskable
 icon reserves 22.5% on each side for circular and rounded crops. Keep the
 full square canvas when uploading. Use the [512 px](assets/logo-512.png)
 or [1024 px](assets/logo-1024.png) export for listings that require PNG.
 Keep the Cursor manifests aligned with `config/manifest.config.ts`.
 Run `pnpm plugins:build` from the IWAS monorepo root to refresh the bundles.
+Version 1.3.0 uses the same seven skills across all five public bundles. Upgrade
+the IWAS backend first, review managed clients and reconnect for new permissions.
+The optional stdio CLI has its own version independent of the plugin release.
+
+## OpenAI private testing
+
+Run `pnpm plugins:build:openai` in the IWAS monorepo. The ZIP includes all seven
+skills, including Content Publisher. Its OAuth request includes the same seven
+reads, two writes, blog publishing and renewal as the other full bundles.
+Only eligible reads and renewal start selected. Existing connections need fresh
+consent for additional access. Account and organization limits still apply.
+
+In [ChatGPT Plugins](https://chatgpt.com/plugins), add a custom MCP server at
+`https://getiwas.com/mcp` using OAuth. Test `read_service_health` first. Use a
+dedicated account with sample data for tenant-specific workflows. Testing the
+connection alone does not install the packaged skills.
+
+The ZIP uses OAuth client metadata discovery (CIMD). It pins the MCP resource
+and the shared scope list in `baseScopes`. An empty `defaultScopes` array avoids
+adding other provider defaults. Preserve the server-level
+`extensions.com.openai.auth` required by the [OpenAI upload guide](https://developers.openai.com/plugins/deploy/submission).
+The base Agent Plugins 1.0.0 MCP schema rejects this vendor extension.
+Never place client secrets or tokens in a bundle.
 
 ## Included Skills
 
@@ -71,7 +95,7 @@ iwas-plugins/
 │   └── iwas-openai-plugin.zip
 ├── skills/                         # Canonical skills source
 ├── cline/
-├── openai/                         # OpenAI Connected App (logo + screenshots from manifest)
+├── openai/                         # OpenAI manifests and packaged icon
 ├── config/
 ├── scripts/
 ├── LICENSE
@@ -194,7 +218,7 @@ curl -X POST https://getiwas.com/api/auth/oauth2/register \
     "redirect_uris": ["http://localhost:8787/callback"],
     "grant_types": ["authorization_code", "refresh_token"],
     "response_types": ["code"],
-    "scope": "diagnostics:read location:read router:read session:read analytics:read subscription:read blog:read offline_access"
+    "scope": "location:read router:read session:read analytics:read subscription:read blog:read diagnostics:read blog:write blog:publish diagnostics:write offline_access"
   }'
 ```
 
@@ -216,7 +240,7 @@ pnpm mcp:create-client -- \
   --redirect-uri http://localhost:8787/callback \
   --redirect-uri https://www.cursor.com/agents/mcp/oauth/callback \
   --redirect-uri cursor://anysphere.cursor-mcp/oauth/callback \
-  --scopes "diagnostics:read,location:read,router:read,session:read,analytics:read,subscription:read,blog:read,offline_access" \
+  --scopes "location:read,router:read,session:read,analytics:read,subscription:read,blog:read,diagnostics:read,blog:write,blog:publish,diagnostics:write,offline_access" \
   --apply
 ```
 
@@ -232,13 +256,16 @@ Add the static credentials to your Cursor configuration:
         "CLIENT_ID": "cursor",
         "CLIENT_SECRET": "<your-provisioned-client-secret>",
         "scopes": [
-          "diagnostics:read",
           "location:read",
           "router:read",
           "session:read",
           "analytics:read",
-          "blog:read",
           "subscription:read",
+          "blog:read",
+          "diagnostics:read",
+          "blog:write",
+          "blog:publish",
+          "diagnostics:write",
           "offline_access"
         ]
       }
@@ -247,13 +274,15 @@ Add the static credentials to your Cursor configuration:
 }
 ```
 
-> **IMPORTANT (`offline_access`):** Always include `"offline_access"` in `scopes`. Without it, OAuth access tokens expire after 1 hour with no automatic refresh, forcing you to re-authenticate manually.
+> **IMPORTANT (`offline_access`):** Include `"offline_access"` for automatic renewal. Without renewal, sign in again when the token expires.
 
 ---
 
 ### Scope Catalog Reference
 
-The Cursor defaults grant read access and request refresh support. Add `diagnostics:write`, `blog:write` or `blog:publish` only for approved operations. Update both the registered client and client configuration, then authorize again. Existing grants may need to be revoked.
+Register the **All plugin tools** profile once for the seven-skill bundle. Before switching an existing client, review the difference in **System Admin → AI Agents**. Users reconnect to approve additional scopes. Eligible reads and renewal are selected by default. Users may decline renewal. Issue triage requires explicit `diagnostics:write`. Publishing requires both `blog:write` and `blog:publish`. IWAS still checks account roles and organization access.
+
+Cursor, Claude Code and ChatGPT include this request in their manifests. Grok Terminal and Antigravity send a public discovery header so IWAS can suggest the same request in the initial 401 response. A host may ignore the suggestion. A matching managed profile supplies the request only when the host omits scopes. If the host sends fewer scopes, reconnect with the required request or use an approved CLI connection. Claude Desktop has a separate read-only preset.
 
 
 | Scope | Capability |

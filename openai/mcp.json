@@ -1,8 +1,36 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "iwas": {
+      "type": "streamable-http",
       "url": "https://getiwas.com/mcp",
-      "type": "sse"
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://getiwas.com/api/auth/oauth2/authorize",
+            "tokenUrl": "https://getiwas.com/api/auth/oauth2/token",
+            "client": {
+              "mode": "cimd"
+            },
+            "resource": "https://getiwas.com/mcp",
+            "baseScopes": [
+              "location:read",
+              "router:read",
+              "session:read",
+              "analytics:read",
+              "subscription:read",
+              "blog:read",
+              "diagnostics:read",
+              "blog:write",
+              "blog:publish",
+              "diagnostics:write",
+              "offline_access"
+            ],
+            "defaultScopes": []
+          }
+        }
+      }
     }
   }
 }
